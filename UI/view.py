@@ -1,6 +1,7 @@
 import flet as ft
 from UI.alert import AlertManager
 
+
 class View:
     def __init__(self, page: ft.Page):
         # Page
@@ -31,21 +32,32 @@ class View:
 
         # Riga 1
         self.txt_anno = ft.TextField(label="Anno (1950-2024)", width=200)
-        pulsante_crea_grafo = ft.Button("Crea Grafo",
-                                     on_click=self.controller.handle_grafo if self.controller else None,
-                                     width=200)
+        pulsante_crea_grafo = ft.Button(
+            "Crea Grafo",
+            on_click=self.controller.handle_grafo if self.controller else None,
+            width=200
+        )
         row1 = ft.Row([self.txt_anno, pulsante_crea_grafo], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_1 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
         # Riga 2
         self.txt_soglia = ft.TextField(label="Soglia Peso", width=200)
-        self.pulsante_conta_archi = ft.Button("Conta Archi", width=200,
-                                              on_click=self.controller.handle_conta_archi if self.controller else None)
+        self.pulsante_conta_archi = ft.Button(
+            "Conta Archi",
+            width=200,
+            on_click=self.controller.handle_conta_archi if self.controller else None
+        )
         row2 = ft.Row([self.txt_soglia, self.pulsante_conta_archi], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_2 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
         # Riga 3: Implementare la parte di ricerca del cammino minimo
-        # TODO
+        self.pulsante_cammino_minimo = ft.Button(
+            "Cammino Minimo",
+            width=200,
+            on_click=self.controller.handle_cammino_minimo if self.controller else None
+        )
+        row3 = ft.Row([self.pulsante_cammino_minimo], alignment=ft.MainAxisAlignment.CENTER)
+        self.lista_visualizzazione_3 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
         # --- Toggle Tema ---
         self.toggle_cambia_tema = ft.Switch(label="Tema scuro", value=True, on_change=self.cambia_tema)
@@ -67,7 +79,8 @@ class View:
             ft.Divider(),
 
             # Implementare la parte di ricerca del cammino minimo
-            # TODO
+            row3,
+            self.lista_visualizzazione_3,
         )
 
         self.page.scroll = "adaptive"
